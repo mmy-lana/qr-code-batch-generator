@@ -1,47 +1,75 @@
-# Svelte + TS + Vite
+# Nexus QR Batch Engine
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+An enterprise-grade, high-performance corporate SaaS dashboard for generating, managing, and downloading scannable QR code sequences at scale. 
 
-## Recommended IDE Setup
+**[Live Demo](https://qr-code-batch-generator-phi.vercel.app/)**
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+---
 
-## Need an official Svelte framework?
+## 🚀 Key Features
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+* **Real-Time Scannable Generation:** Leverages robust canvas rendering via the `qrcode` engine for physical phone-camera compatibility.
+* **Custom Routing Injection:** Dynamically configure target base URLs (e.g., local server network IPs like `http://192.168.x.x:5173`) to support cross-device Wi-Fi debugging.
+* **Collision-Proof Batches:** Employs cryptographically secure UUID segments for uniquely keyed rows, eliminating Svelte compiler key conflicts.
+* **SaaS Dashboard Interface:** Optimized with a modern, dense layout leveraging Tailwind CSS v4.
 
-## Technical considerations
+---
 
-**Why use this over SvelteKit?**
+## 🛠️ Technology Stack
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+* **Frontend Framework:** [Svelte 5](https://svelte.dev) (utilizing `$state`, `$derived`, and `$effect` Runes)
+* **Styling Engine:** [Tailwind CSS v4](https://tailwindcss.com) (modern CSS-variable configuration, zero config JS)
+* **Build System:** [Vite](https://vite.dev)
+* **Language:** TypeScript
+* **Core Generator:** `qrcode`
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+---
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+## 📁 Architecture Overview
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+The codebase is built bottom-up following **Atomic Design** and **Domain-Driven Design (DDD)** patterns:
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```text
+src/
+├── components/              # Global UI Primitives (Atoms & Layout)
+│   ├── ui/                  # Reusable low-level widgets (Button, Input, Card, Badge)
+│   └── layout/              # Structural shell views (Navbar, Footer)
+├── features/                # Domain-Driven Feature Modules
+│   └── qr-generator/        # QR Code Domain
+│       ├── components/      # Specific organisms (GeneratorForm, BatchList, QRPreview)
+│       ├── state/           # Svelte 5 Store State Management (generator.svelte.ts)
+│       └── types.ts         # Strictly-typed TypeScript interfaces
+├── App.svelte               # Main Page Orchestrator & Dashboard Shell
+└── main.ts                  # Svelte 5 Entrypoint (using mount())
 ```
+
+---
+
+## 💻 Local Development
+
+### 1. Installation
+Install all project dependencies:
+```bash
+npm install
+```
+
+### 2. Run the Local Development Server
+To test QR code scanning on physical devices, you must **expose the Vite server** to your local area network (LAN):
+```bash
+npm run dev -- --host
+```
+This outputs your computer's local network IP (e.g., `http://192.168.1.22:5173`). Connect your phone to the same Wi-Fi network and enter this IP inside the **Target Base URL** field on the dashboard.
+
+### 3. Build for Production
+Compiles optimized assets into the `/dist` directory for zero-config hosting platforms:
+```bash
+npm run build
+```
+
+---
+
+## 🌐 Deployment
+
+This project is configured for seamless deployment on **Vercel** or **Netlify**:
+* **Build Command:** `npm run build`
+* **Output Directory:** `dist`

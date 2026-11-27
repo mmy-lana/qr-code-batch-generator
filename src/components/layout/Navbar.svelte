@@ -5,17 +5,17 @@
     </div>
     <div class="flex flex-col">
       <div class="flex items-center gap-2">
+        <!-- CONTENT-002: version badge removed — it claimed a version that package.json did not match -->
         <h1 class="text-sm font-bold text-zinc-950 leading-none">Nexus QR Batch Engine</h1>
-        <span class="inline-flex items-center rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10">v2.1</span>
       </div>
-      <p class="text-[11px] text-zinc-500">Corporate Enterprise Hub</p>
+      <p class="text-[11px] text-zinc-500">Client-side QR batch generator demo</p>
     </div>
   </div>
 
   <div class="flex items-center gap-4">
     <div class="flex items-center gap-2">
-      <div class="h-2 w-2 rounded-full bg-emerald-500"></div>
-      <span class="text-xs font-semibold text-zinc-600">Enterprise Cloud Sync</span>
+      <div class="h-2 w-2 rounded-full bg-zinc-400"></div>
+      <span class="text-xs font-semibold text-zinc-600">Demo data — runs locally</span>
     </div>
     
     <div class="h-8 w-px bg-zinc-200"></div>
@@ -25,8 +25,8 @@
         SD
       </div>
       <div class="hidden sm:flex flex-col">
-        <span class="text-xs font-bold text-zinc-900 leading-none">SaaS Admin</span>
-        <span class="text-[10px] text-zinc-500">Sequoia Logistics</span>
+        <span class="text-xs font-bold text-zinc-900 leading-none">Sample User</span>
+        <span class="text-[10px] text-zinc-500">Local demo workspace</span>
       </div>
     </div>
   </div>

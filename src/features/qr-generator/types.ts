@@ -1,3 +1,5 @@
+export type ErrorCorrectionLevel = 'L' | 'M' | 'Q' | 'H';
+
 export interface QRCodeItem {
   id: string;
   name: string;
@@ -8,6 +10,9 @@ export interface QRCodeItem {
   createdAt: string;
   format: 'PNG' | 'SVG' | 'PDF';
   size: number; // in pixels
+  errorCorrection: ErrorCorrectionLevel;
+  colorDark: string; // QR module (foreground) color, hex
+  colorLight: string; // background / quiet-zone color, hex
 }
 
 export interface BatchSettings {
@@ -18,5 +23,7 @@ export interface BatchSettings {
   count: number;
   format: 'PNG' | 'SVG' | 'PDF';
   size: number;
-  errorCorrection: 'L' | 'M' | 'Q' | 'H';
+  errorCorrection: ErrorCorrectionLevel;
+  colorDark: string;
+  colorLight: string;
 }

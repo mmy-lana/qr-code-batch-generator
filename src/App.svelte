@@ -4,6 +4,12 @@
   import GeneratorForm from './features/qr-generator/components/GeneratorForm.svelte';
   import BatchList from './features/qr-generator/components/BatchList.svelte';
   import QRPreview from './features/qr-generator/components/QRPreview.svelte';
+  import { qrStore } from './features/qr-generator/state/generator.svelte';
+
+  // CONTENT-001: overview metrics are derived from live store state instead of
+  // hard-coded figures presented as enterprise telemetry.
+  const batchCount = $derived(new Set(qrStore.items.map((item) => item.batchName)).size);
+  const activeCount = $derived(qrStore.items.filter((item) => item.status === 'active').length);
 </script>
 
 <div class="flex flex-col h-screen w-screen bg-zinc-50/50 overflow-hidden font-sans antialiased text-zinc-900">
@@ -14,12 +20,12 @@
   <main class="flex-1 overflow-y-auto p-6 md:p-8">
     <div class="max-w-[1400px] mx-auto flex flex-col gap-6">
       
-      <!-- Top Overview Dashboard Metrics -->
+      <!-- Top Overview Dashboard Metrics (CONTENT-001: live store values, not mock telemetry) -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white border border-zinc-200 rounded-xl p-5 shadow-2xs flex justify-between items-center">
           <div>
-            <p class="text-xs font-semibold text-zinc-500">Corporate Batches</p>
-            <p class="text-2xl font-bold text-zinc-900 mt-1">12</p>
+            <p class="text-xs font-semibold text-zinc-500">QR Codes in Workspace</p>
+            <p class="text-2xl font-bold text-zinc-900 mt-1">{qrStore.items.length}</p>
           </div>
           <div class="p-2.5 bg-indigo-50 border border-indigo-100 rounded-lg text-indigo-600">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -30,8 +36,8 @@
 
         <div class="bg-white border border-zinc-200 rounded-xl p-5 shadow-2xs flex justify-between items-center">
           <div>
-            <p class="text-xs font-semibold text-zinc-500">Cumulative QR Scan Yield</p>
-            <p class="text-2xl font-bold text-zinc-900 mt-1">3,375</p>
+            <p class="text-xs font-semibold text-zinc-500">Source Batches</p>
+            <p class="text-2xl font-bold text-zinc-900 mt-1">{batchCount}</p>
           </div>
           <div class="p-2.5 bg-emerald-50 border border-emerald-100 rounded-lg text-emerald-600">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -42,8 +48,8 @@
 
         <div class="bg-white border border-zinc-200 rounded-xl p-5 shadow-2xs flex justify-between items-center">
           <div>
-            <p class="text-xs font-semibold text-zinc-500">Dynamic Endpoint Status</p>
-            <p class="text-2xl font-bold text-zinc-900 mt-1">100.0%</p>
+            <p class="text-xs font-semibold text-zinc-500">Active Codes</p>
+            <p class="text-2xl font-bold text-zinc-900 mt-1">{activeCount}</p>
           </div>
           <div class="p-2.5 bg-blue-50 border border-blue-100 rounded-lg text-blue-600">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -56,17 +62,17 @@
       <!-- Main Columns Grid Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Configuration Side panel -->
-        <div class="lg:col-span-4">
+        <div class="min-w-0 lg:col-span-4">
           <GeneratorForm />
         </div>
 
         <!-- Central Tracking Board -->
-        <div class="lg:col-span-5 h-full">
+        <div class="min-w-0 h-full lg:col-span-5">
           <BatchList />
         </div>
 
         <!-- Right Side Live Visualizer Previewer -->
-        <div class="lg:col-span-3">
+        <div class="min-w-0 lg:col-span-3">
           <QRPreview />
         </div>
       </div>
